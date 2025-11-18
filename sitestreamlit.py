@@ -13,13 +13,13 @@ nomfilm = nomfilm.lower()
 
 st.header(f"Le film dont tu veux voir les infos est : {nomfilm}")
 
-#resultat = json.loads(requests.get(f"http://www.omdbapi.com/?apikey=548c959e&t={nomfilm}").text)
-#st.text(resultat["Title"])
-#st.text(resultat["Actors"])
-#st.text(resultat["Genre"])
-#st.text(resultat["Released"])
-#st.text(resultat["Plot"])
-#st.image(resultat["Poster"])
+resultat = json.loads(requests.get(f"http://www.omdbapi.com/?apikey=548c959e&t={nomfilm}").text)
+st.text(resultat["Title"])
+st.text(resultat["Actors"])
+st.text(resultat["Genre"])
+st.text(resultat["Released"])
+st.text(resultat["Plot"])
+st.image(resultat["Poster"])
 
 st.title("Information sur des films")
 
