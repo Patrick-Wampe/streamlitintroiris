@@ -12,16 +12,18 @@ nomfilm = st.text_input("Titre du film")
 nomfilm = nomfilm.lower()
 
 st.header(f"Le film dont tu veux voir les infos est : {nomfilm}")
-
-resultat = json.loads(requests.get(f"http://www.omdbapi.com/?apikey=548c959e&t={nomfilm}").text)
-st.text(resultat["Title"])
-st.text(resultat["Actors"])
-st.text(resultat["Genre"])
-st.text(resultat["Released"])
-st.text(resultat["Plot"])
-st.image(resultat["Poster"])
-
-st.title("Information sur des films")
+try:
+    resultat = json.loads(requests.get(f"http://www.omdbapi.com/?apikey=548c959e&t={nomfilm}").text)
+    st.text(resultat["Title"])
+    st.text(resultat["Actors"])
+    st.text(resultat["Genre"])
+    st.text(resultat["Released"])
+    st.text(resultat["Plot"])
+    st.image(resultat["Poster"])
+    
+    st.title("Information sur des films")
+except:
+    st.text("Le film indiqué n'existe pas ou a mal été orthographié")
 
 st.header("Le devinateur de fleurs iris")
 st.image("https://editor.analyticsvidhya.com/uploads/51518iris%20img1.png")
